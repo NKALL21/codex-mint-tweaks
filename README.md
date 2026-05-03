@@ -45,7 +45,7 @@ Reddit discussion: [r/codex — Has anyone noticed Codex in VS Code using high C
 ## Usage
 
 ```bash
-git clone <this-repo> codex-mint-tweaks
+git clone https://github.com/NKALL21/codex-mint-tweaks.git
 cd codex-mint-tweaks
 
 # First time on a fresh box
