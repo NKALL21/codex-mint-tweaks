@@ -1,0 +1,25 @@
+/* Workaround for openai/codex#16857 + #11877: shimmer/spinner animations
+   peg GPU/CPU even when the app is supposedly idle. Disables the wasteful
+   infinite-loop animations while leaving functional UI alone. */
+
+[class*="ShimmerActive"],
+[class*="ShimmerTransform"],
+[class*="cadencedShimmer"],
+[class*="appShellTabShimmer"],
+[class*="appShellTabLabelShimmer"],
+[class*="loadingShimmer"],
+[class*="LoadingShimmer"],
+[class*="thinking-shimmer"],
+[class*="thinkingShimmer"] {
+  animation: none !important;
+  background-position: 0 0 !important;
+  transform: none !important;
+}
+
+/* Force prefers-reduced-motion behaviour everywhere. Kills any other
+   infinite-keyframe animation we haven't explicitly listed above. */
+*, *::before, *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}

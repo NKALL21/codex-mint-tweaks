@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run Codex Desktop inside a transient systemd scope with hard CPU/IO caps.
+#
+# The bundled webview has a renderer fork loop / listener leak (openai/codex#17394,
+# #16857, etc.) that can peg CPU regardless of launcher flags. The cap prevents
+# Codex from melting the whole system while still letting the UI work.
+#
+# Override the caps via env vars:
+#   CODEX_CPU_QUOTA=200%   total CPU cap (200% = 2 cores)
+#   CODEX_IO_WEIGHT=10     IO scheduler weight (10 = low)
+#   CODEX_MEM_HIGH=4G      memory soft-limit
+set -euo pipefail
+
+CPU_QUOTA="${CODEX_CPU_QUOTA:-200%}"
+IO_WEIGHT="${CODEX_IO_WEIGHT:-10}"
+MEM_HIGH="${CODEX_MEM_HIGH:-4G}"
+
+exec systemd-run --user --scope --quiet --collect \
+    --unit="codex-desktop-capped-$$" \
+    -p "CPUQuota=${CPU_QUOTA}" \
+    -p "IOWeight=${IO_WEIGHT}" \
+    -p "MemoryHigh=${MEM_HIGH}" \
+    nice -n 5 /usr/bin/codex-desktop "$@"
