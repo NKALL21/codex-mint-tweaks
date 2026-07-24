@@ -1,1 +1,0 @@
-Honey Badger auto-resume sweep probe target (Phase 4 live smoke 2026-07-24). Safe to delete after the smoke.
